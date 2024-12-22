@@ -4,6 +4,14 @@ import Link from "next/link";
 import {getMealBySlug} from "@/lib/meals";
 import {notFound} from "next/navigation";
 
+export async function generateMetadata({params}) {
+    const meal = getMealBySlug(params.mealSlug);
+    return {
+        title: meal.title,
+        description: meal.summary,
+    };
+}
+
 export default function MealDetailPage({params}) {
     const meal = getMealBySlug(params.mealSlug);
 
